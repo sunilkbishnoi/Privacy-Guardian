@@ -1,45 +1,12 @@
-# Authentication System Implementation
+# Privacy Guardian
 
-This directory contains the implementation of the authentication system for the Privacy Guardian app using Firebase Authentication.
+Android privacy monitoring and permission audit source files. This checkout is a collection of Kotlin sources and design notes. It does not contain a complete buildable Android Studio project.
 
-## Overview
+## Source map
 
-The authentication system will provide the following features:
-- Email/password authentication
-- Google Sign-In integration
-- Biometric authentication (optional enhancement)
-- Password reset functionality
-- User session management
+- Authentication: [LoginFragment](LoginFragment.kt), [RegisterFragment](RegisterFragment.kt), [ForgotPasswordFragment](ForgotPasswordFragment.kt), [AuthViewModel](AuthViewModel.kt), [FirebaseAuthRepository](FirebaseAuthRepository.kt) and [User](User.kt).
+- Monitoring: [MonitoringService](MonitoringService.kt) and [DetectionStrategy](DetectionStrategy.kt).
+- Storage: [AppDatabase](AppDatabase.kt) and [AccessEventDao](AccessEventDao.kt).
+- UI: [DashboardFragment](DashboardFragment.kt), [LogsFragment](LogsFragment.kt) and [SettingsFragment](SettingsFragment.kt).
 
-## Implementation Steps
-
-1. Set up Firebase project and SDK integration
-2. Implement email/password authentication
-3. Add Google Sign-In capability
-4. Create login UI based on mockups
-5. Implement secure token handling and session management
-6. Add password reset functionality
-7. (Optional) Implement biometric authentication
-
-## File Structure
-
-```
-auth/
-├── README.md                 # This documentation file
-├── build.gradle              # Gradle dependencies for authentication
-├── AuthActivity.kt           # Main authentication activity
-├── LoginFragment.kt          # Login UI implementation
-├── RegisterFragment.kt       # Registration UI implementation
-├── ForgotPasswordFragment.kt # Password reset UI
-├── AuthViewModel.kt          # Authentication business logic
-├── FirebaseAuthRepository.kt # Firebase authentication implementation
-└── models/                   # Data models for authentication
-    └── User.kt               # User model
-```
-
-## Dependencies
-
-- Firebase Authentication SDK
-- Google Play Services Auth (for Google Sign-In)
-- AndroidX Biometric (for biometric authentication)
-- Material Components (for UI elements)
+Review [architecture](app_architecture.md), [dependencies](build.gradle) and the [release checklist](release_checklist.md) before integration. A host Android project must supply the manifest, resources, build configuration and its own Firebase setup.
